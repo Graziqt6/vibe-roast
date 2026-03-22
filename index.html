@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe Roast — Roast Vibestarter Projects</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:system-ui,sans-serif;background:#0f0f13;color:#f0f0f0;min-height:100vh;}
+    header{padding:1rem 1.25rem;border-bottom:1px solid #1a1a24;display:flex;align-items:center;justify-content:space-between;max-width:640px;margin:0 auto;}
+    .logo{font-size:17px;font-weight:600;}
+    .logo span{color:#E24B4A;}
+    .badge{font-size:11px;color:#888;background:#1a1a24;border:1px solid #2a2a3a;padding:3px 10px;border-radius:20px;}
+    .container{max-width:640px;margin:0 auto;padding:1.25rem 1rem;}
+    .section-title{font-size:13px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;}
+    .submit-box{background:#1a1a24;border:1px solid #2a2a3a;border-radius:12px;padding:1.25rem;margin-bottom:1.5rem;}
+    .submit-box input,.submit-box textarea{width:100%;background:#13131a;border:1px solid #2a2a3a;border-radius:8px;color:#f0f0f0;font-size:13px;padding:10px 12px;margin-bottom:10px;font-family:inherit;resize:none;outline:none;}
+    .submit-box input:focus,.submit-box textarea:focus{border-color:#E24B4A;}
+    .submit-box textarea{height:70px;}
+    .btn{background:transparent;border:1px solid #3a3a4a;border-radius:8px;color:#f0f0f0;font-size:13px;padding:8px 16px;cursor:pointer;transition:background 0.15s;}
+    .btn:hover{background:#1a1a24;}
+    .btn.danger{border-color:#E24B4A;color:#F09595;}
+    .btn.danger:hover{background:#1a1324;}
+    .btn.small{font-size:11px;padding:4px 10px;}
+    .tabs{display:flex;gap:8px;margin-bottom:1.25rem;}
+    .tab{font-size:12px;padding:5px 14px;border-radius:20px;border:1px solid #2a2a3a;cursor:pointer;color:#888;background:transparent;transition:all 0.15s;}
+    .tab.active{border-color:#E24B4A;color:#F09595;background:#1a1324;}
+    .project-card{background:#1a1a24;border:1px solid #2a2a3a;border-radius:12px;padding:1.25rem;margin-bottom:12px;}
+    .project-name{font-size:15px;font-weight:600;color:#f0f0f0;}
+    .project-desc{font-size:12px;color:#666;margin:6px 0 12px;line-height:1.6;}
+    .roast-count{font-size:11px;color:#E24B4A;margin-bottom:10px;}
+    .roast-item{background:#13131a;border:1px solid #1a1a24;border-radius:8px;padding:10px 12px;margin-bottom:6px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+    .roast-text{font-size:12px;color:#ccc;line-height:1.6;flex:1;}
+    .upvote-btn{display:flex;align-items:center;gap:4px;font-size:11px;color:#666;cursor:pointer;border:1px solid #2a2a3a;border-radius:6px;padding:3px 8px;background:transparent;white-space:nowrap;transition:all 0.15s;flex-shrink:0;}
+    .upvote-btn:hover{border-color:#E24B4A;color:#F09595;}
+    .upvote-btn.voted{border-color:#E24B4A;color:#E24B4A;}
+    .add-roast{display:flex;gap:8px;margin-top:10px;}
+    .add-roast input{flex:1;background:#13131a;border:1px solid #2a2a3a;border-radius:8px;color:#f0f0f0;font-size:12px;padding:8px 10px;font-family:inherit;outline:none;}
+    .add-roast input:focus{border-color:#E24B4A;}
+    .hot-badge{font-size:10px;background:#1a1324;color:#E24B4A;border:1px solid #E24B4A;padding:2px 8px;border-radius:20px;margin-left:8px;}
+    .empty{text-align:center;padding:2rem;color:#444;font-size:13px;}
+    .built{font-size:11px;color:#333;text-align:center;padding:1.5rem 0;}
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="logo">Vibe<span>Roast</span></span>
+  <span class="badge">Vibestarter Roast Arena</span>
+</header>
+
+<div class="container">
+  <div class="submit-box">
+    <p class="section-title">Submit a Vibestarter project to get roasted</p>
+    <input type="text" id="proj-name" placeholder="Project name (e.g. Take On, VibeSwap...)" maxlength="40" />
+    <textarea id="proj-desc" placeholder="Describe the project in 1-2 sentences..."></textarea>
+    <button class="btn danger" onclick="submitProject()">Submit for roasting</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="setTab('hot',this)">Hottest</button>
+    <button class="tab" onclick="setTab('new',this)">Newest</button>
+  </div>
+
+  <p class="section-title">Projects getting roasted</p>
+  <div id="projects-list"></div>
+
+  <p class="built">Vibe Roast · Built on Base · Vibecoded with Claude</p>
+</div>
+
+<script>
+let currentTab = 'hot';
+let projects = [
+  {
+    id: 1,
+    name: "VibeSwap",
+    desc: "A DEX built entirely on vibes. No whitepaper, no docs, just good energy and a swap button.",
+    roasts: [
+      {text: "Bro built a DEX with no liquidity and called it 'vibe-driven price discovery'", votes: 24, voted: false},
+      {text: "The roadmap is literally just the word 'soon' written 12 times", votes: 18, voted: false},
+      {text: "Their audit is a selfie with a thumbs up", votes: 31, voted: false}
+    ]
+  },
+  {
+    id: 2,
+    name: "BasedPets",
+    desc: "NFT pets that live on Base. They evolve based on how much ETH you hold. Basically Tamagotchi for degens.",
+    roasts: [
+      {text: "My pet died because I paid gas fees. The irony is not lost on me.", votes: 45, voted: false},
+      {text: "Bro made a pet that judges your net worth. My pet looks depressed.", votes: 29, voted: false}
+    ]
+  },
+  {
+    id: 3,
+    name: "Take On",
+    desc: "Free-to-play NFT card battler where famous national figures fight each other as caricatures on Base.",
+    roasts: [
+      {text: "They put Gajah Mada in a card game before putting him in a history book anyone actually reads", votes: 12, voted: false},
+      {text: "Free to play until you realize the good cards cost 3 months of rent", votes: 8, voted: false}
+    ]
+  }
+];
+let nextId = 4;
+
+function setTab(tab, el) {
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+function submitProject() {
+  const name = document.getElementById('proj-name').value.trim();
+  const desc = document.getElementById('proj-desc').value.trim();
+  if (!name || !desc) return;
+  projects.unshift({id: nextId++, name, desc, roasts: []});
+  document.getElementById('proj-name').value = '';
+  document.getElementById('proj-desc').value = '';
+  render();
+}
+
+function addRoast(id, inputEl) {
+  const text = inputEl.value.trim();
+  if (!text) return;
+  const p = projects.find(p => p.id === id);
+  if (p) p.roasts.unshift({text, votes: 0, voted: false});
+  inputEl.value = '';
+  render();
+}
+
+function upvote(projId, roastIdx) {
+  const p = projects.find(p => p.id === projId);
+  if (!p) return;
+  const r = p.roasts[roastIdx];
+  if (r.voted) { r.votes--; r.voted = false; }
+  else { r.votes++; r.voted = true; }
+  render();
+}
+
+function totalVotes(p) { return p.roasts.reduce((a,r) => a + r.votes, 0); }
+
+function render() {
+  const sorted = [...projects].sort((a,b) =>
+    currentTab === 'hot' ? totalVotes(b) - totalVotes(a) : b.id - a.id
+  );
+  const list = document.getElementById('projects-list');
+  if (!sorted.length) { list.innerHTML = '<p class="empty">No projects yet. Submit one!</p>'; return; }
+  list.innerHTML = sorted.map(p => {
+    const hot = totalVotes(p) > 20;
+    const sortedRoasts = [...p.roasts].sort((a,b) => b.votes - a.votes);
+    const roastsHtml = sortedRoasts.map(r => {
+      const origIdx = p.roasts.indexOf(r);
+      return '<div class="roast-item"><span class="roast-text">' + r.text + '</span><button class="upvote-btn' + (r.voted ? ' voted' : '') + '" onclick="upvote(' + p.id + ',' + origIdx + ')">🔥 ' + r.votes + '</button></div>';
+    }).join('');
+    return '<div class="project-card"><span class="project-name">' + p.name + (hot ? '<span class="hot-badge">ON FIRE</span>' : '') + '</span><p class="project-desc">' + p.desc + '</p><p class="roast-count">🔥 ' + p.roasts.length + ' roasts · ' + totalVotes(p) + ' total votes</p>' + roastsHtml + '<div class="add-roast"><input type="text" placeholder="Write a roast..." maxlength="120" id="roast-' + p.id + '" onkeydown="if(event.key===\'Enter\')addRoast(' + p.id + ',this)" /><button class="btn small danger" onclick="addRoast(' + p.id + ',document.getElementById(\'roast-' + p.id + '\'))">Roast</button></div></div>';
+  }).join('');
+}
+
+render();
+</script>
+</body>
+</html>
